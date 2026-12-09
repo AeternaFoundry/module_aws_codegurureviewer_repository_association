@@ -44,5 +44,14 @@ resource "aws_codegurureviewer_repository_association" "codegurureviewer_reposit
       kms_key_id        = kms_key_details.value.kms_key_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
